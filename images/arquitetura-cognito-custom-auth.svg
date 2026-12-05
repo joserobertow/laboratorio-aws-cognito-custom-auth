@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-label="Fluxo de autenticação personalizada com Amazon Cognito e Lambda">
+  <defs>
+    <style>
+      .title{font:700 28px Arial,sans-serif;fill:#1f2937}
+      .sub{font:14px Arial,sans-serif;fill:#4b5563}
+      .label{font:700 15px Arial,sans-serif;fill:#1f2937}
+      .small{font:12px Arial,sans-serif;fill:#374151}
+      .tiny{font:11px Arial,sans-serif;fill:#4b5563}
+      .box{fill:#ffffff;stroke:#9ca3af;stroke-width:1.5;rx:12;ry:12}
+      .user{fill:#eff6ff;stroke:#3b82f6;stroke-width:2;rx:12;ry:12}
+      .cog{fill:#ecfdf5;stroke:#10b981;stroke-width:2;rx:12;ry:12}
+      .lam{fill:#fff7ed;stroke:#f59e0b;stroke-width:2;rx:12;ry:12}
+      .cw{fill:#f5f3ff;stroke:#8b5cf6;stroke-width:2;rx:12;ry:12}
+      .panel{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1.5;rx:12;ry:12}
+      .a{stroke:#4b5563;stroke-width:2.2;fill:none;marker-end:url(#m))}
+      .ab{stroke:#2563eb;stroke-width:2.2;fill:none;marker-end:url(#mb))}
+      .ag{stroke:#059669;stroke-width:2.2;fill:none;marker-end:url(#mg))}
+      .ao{stroke:#d97706;stroke-width:2.2;fill:none;marker-end:url(#mo))}
+      .ap{stroke:#7c3aed;stroke-width:2;fill:none;marker-end:url(#mp))}
+    </style>
+    <marker id="m" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#4b5563"/></marker>
+    <marker id="mb" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="mg" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="mo" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="mp" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect width="1240" height="700" fill="#f8fafc"/>
+  <text x="620" y="44" text-anchor="middle" class="title">Autenticação personalizada — Amazon Cognito + AWS Lambda</text>
+  <text x="620" y="70" text-anchor="middle" class="sub">Fluxo: Define → Create → Verify (custom challenge) com logs no CloudWatch</text>
+
+  <rect x="60" y="170" width="180" height="130" class="user"/>
+  <text x="150" y="210" text-anchor="middle" class="label">Usuário / App</text>
+  <text x="150" y="235" text-anchor="middle" class="small">SPA</text>
+  <text x="150" y="258" text-anchor="middle" class="tiny">inicia login</text>
+  <text x="150" y="278" text-anchor="middle" class="tiny">responde desafio</text>
+
+  <rect x="320" y="140" width="250" height="200" class="cog"/>
+  <text x="445" y="178" text-anchor="middle" class="label">Amazon Cognito</text>
+  <text x="445" y="202" text-anchor="middle" class="small">User Pool (custom_app)</text>
+  <text x="445" y="230" text-anchor="middle" class="tiny">login por e-mail</text>
+  <text x="445" y="250" text-anchor="middle" class="tiny">política de senha</text>
+  <text x="445" y="270" text-anchor="middle" class="tiny">autenticação customizada</text>
+  <text x="445" y="298" text-anchor="middle" class="tiny">emite tokens se aprovado</text>
+  <text x="445" y="318" text-anchor="middle" class="tiny">nega se falhar</text>
+
+  <rect x="680" y="110" width="280" height="90" class="lam"/>
+  <text x="820" y="140" text-anchor="middle" class="label">1. DefineAuthChallenge</text>
+  <text x="820" y="162" text-anchor="middle" class="small">decide o próximo passo</text>
+  <text x="820" y="182" text-anchor="middle" class="tiny">CUSTOM_CHALLENGE / issue tokens / fail</text>
+
+  <rect x="680" y="240" width="280" height="90" class="lam"/>
+  <text x="820" y="270" text-anchor="middle" class="label">2. CreateAuthChallenge</text>
+  <text x="820" y="292" text-anchor="middle" class="small">gera o desafio</text>
+  <text x="820" y="312" text-anchor="middle" class="tiny">public + private challenge params</text>
+
+  <rect x="680" y="370" width="280" height="90" class="lam"/>
+  <text x="820" y="400" text-anchor="middle" class="label">3. VerifyAuthChallengeResponse</text>
+  <text x="820" y="422" text-anchor="middle" class="small">valida resposta</text>
+  <text x="820" y="442" text-anchor="middle" class="tiny">answerCorrect = true/false</text>
+
+  <rect x="1010" y="230" width="170" height="120" class="cw"/>
+  <text x="1095" y="268" text-anchor="middle" class="label">Amazon</text>
+  <text x="1095" y="288" text-anchor="middle" class="label">CloudWatch</text>
+  <text x="1095" y="312" text-anchor="middle" class="small">Logs</text>
+  <text x="1095" y="332" text-anchor="middle" class="tiny">eventos/erros</text>
+
+  <path d="M240 235 L320 235" class="ab"/><text x="280" y="222" text-anchor="middle" class="tiny" fill="#2563eb">login</text>
+  <path d="M570 200 L680 155" class="ao"/><text x="625" y="165" text-anchor="middle" class="tiny" fill="#d97706">1</text>
+  <path d="M570 240 L680 285" class="ao"/><text x="625" y="276" text-anchor="middle" class="tiny" fill="#d97706">2</text>
+  <path d="M570 300 L680 415" class="ao"/><text x="620" y="372" text-anchor="middle" class="tiny" fill="#d97706">3</text>
+
+  <path d="M680 300 C610 340, 300 360, 210 300" class="ag"/>
+  <text x="430" y="372" text-anchor="middle" class="tiny" fill="#059669">desafio ao usuário / resposta</text>
+
+  <path d="M960 155 L1010 255" class="ap"/>
+  <path d="M960 285 L1010 290" class="ap"/>
+  <path d="M960 415 L1010 325" class="ap"/>
+  <text x="995" y="210" text-anchor="middle" class="tiny" fill="#7c3aed">logs</text>
+
+  <rect x="60" y="520" width="1120" height="120" class="panel"/>
+  <text x="90" y="552" class="label">Validação (CloudWatch)</text>
+  <text x="90" y="578" class="small">DefineAuthChallenge: sessão vazia → inicia CUSTOM_CHALLENGE.</text>
+  <text x="90" y="602" class="small">CreateAuthChallenge: gera código de verificação para o usuário de teste (não expor em produção).</text>
+  <text x="90" y="626" class="small">VerifyAuthChallengeResponse: resposta confere com o esperado → <tspan font-weight="700">answerCorrect = true</tspan> → Cognito pode emitir tokens.</text>
+</svg>
